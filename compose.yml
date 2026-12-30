@@ -1,0 +1,27 @@
+services:
+  mysql:
+    image: mysql:9
+    environment:
+      MYSQL_DATABASE: test
+      MYSQL_USER: user
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: admin
+    ports:
+      - "3306:3306"
+  
+
+  api:
+    image: your_dockerhub_username/api
+    container_name: api
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_URL: jdbc:mysql://localhost:3306/test
+      DB_USERNAME: user
+      DB_PASSWORD: secret
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+    restart: unless-stopped
+    profiles:
+      - app

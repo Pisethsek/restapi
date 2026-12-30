@@ -1,0 +1,23 @@
+{
+ "Frontend": "React",
+ "AppName": "api",
+ "GroupID": "com.sethdevkh",
+ "ArtifactID": "api",
+ "AppVersion": "1.0.0",
+ "BasePackage": "com.sethdevkh.api",
+ "BuildTool": "Maven",
+ "PersistenceType": "Spring Data JPA",
+ "DbType": "MySQL",
+ "DbMigrationTool": "Flyway",
+ "TaskRunner": "Mise",
+ "SpringCloudAWSSupport": false,
+ "HTMXSupport": false,
+ "ShadleafSupport": false,
+ "EmailSupport": false,
+ "RabbitMQSupport": false,
+ "RedisCachingSupport": false,
+ "OpenTelemetrySupport": false,
+ "AxelixSupport": false,
+ "K8sSupport": false,
+ "SpringAIModels": []
+}

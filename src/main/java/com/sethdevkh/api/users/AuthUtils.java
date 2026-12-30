@@ -1,0 +1,40 @@
+package com.sethdevkh.api.users;
+
+import com.sethdevkh.api.users.SecurityUser;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.AuthenticationTrustResolver;
+import org.springframework.security.authentication.AuthenticationTrustResolverImpl;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+
+public final class AuthUtils {
+    private static final AuthenticationTrustResolver TRUST_RESOLVER = new AuthenticationTrustResolverImpl();
+
+    private AuthUtils() {}
+
+    /**
+     * Whether someone is signed in, however they signed in. An anonymous visitor is not.
+     */
+    public static boolean isAuthenticated() {
+        return TRUST_RESOLVER.isAuthenticated(SecurityContextHolder.getContext().getAuthentication());
+    }
+
+    public static Long getCurrentUserId() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null) {
+            var principal = authentication.getPrincipal();
+            if (principal instanceof SecurityUser securityUser) {
+                return securityUser.getId();
+            }
+        }
+        return null;
+    }
+
+    public static Long getCurrentUserIdOrThrow() {
+        Long currentUserId = getCurrentUserId();
+        if (currentUserId == null) {
+            throw new AccessDeniedException("Access denied");
+        }
+        return currentUserId;
+    }
+}
